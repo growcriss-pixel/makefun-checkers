@@ -57,6 +57,7 @@ def qs(B,sd,a,b,nc,sc):
  ms=gen(B,sd)
  if not ms:return-100000
  if abs(ms[0][0]//4-ms[0][1]//4)!=2:return sc if sd==0 else-sc
+ ms.sort(key=len,reverse=True)
  best=-10**9
  for mv in ms:
   cap,d,p=mk(B,mv,sd);v=-qs(B,1-sd,-b,-a,0,sc+d);um(B,mv,cap,p)
@@ -77,6 +78,7 @@ def ab(B,sd,d,a,b,nc,sc):
   if a>=b:return t[1]
  ms=gen(B,sd)
  if not ms:return-100000-d
+ ms.sort(key=lambda m:abs(m[0]//4-m[1]//4),reverse=True)
  if t and t[3]in ms:ms.remove(t[3]);ms.insert(0,t[3])
  best=-10**9;bm=ms[0];fl=2
  for mv in ms:
